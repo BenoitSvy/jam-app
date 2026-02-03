@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Jam Session</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Écran d'accueil -->
+    <div id="screen-home" class="screen active">
+        <h1>🎵 Jam Session</h1>
+        <div class="home-buttons">
+            <button id="btn-new-session" class="btn-primary">Nouvelle session</button>
+            <button id="btn-load-list" class="btn-secondary">Charger une liste</button>
+        </div>
+    </div>
+
+    <!-- Écran de chargement des listes -->
+    <div id="screen-load" class="screen">
+        <header>
+            <button class="btn-back" id="btn-back-home">←</button>
+            <h2>Charger une liste</h2>
+        </header>
+        <div id="saved-lists" class="saved-lists"></div>
+    </div>
+
+    <!-- Écran d'ajout de musicien -->
+    <div id="screen-add" class="screen">
+        <header>
+            <button class="btn-settings" id="btn-settings-add">⚙️</button>
+            <h2>Ajouter un musicien</h2>
+        </header>
+
+        <div class="form-group">
+            <label for="musician-name">Nom</label>
+            <input type="text" id="musician-name" placeholder="Nom du musicien" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label>Instrument</label>
+            <div id="instruments-grid" class="instruments-grid">
+                <button class="instrument-btn" data-instrument="drums">🥁 Batterie</button>
+                <button class="instrument-btn" data-instrument="guitar">🎸 Guitare</button>
+                <button class="instrument-btn" data-instrument="bass">🎸 Basse</button>
+                <button class="instrument-btn" data-instrument="keys">🎹 Clavier</button>
+                <button class="instrument-btn" data-instrument="vocals">🎤 Chant</button>
+                <button class="instrument-btn btn-add-instrument" id="btn-add-instrument">➕ Nouvel instrument</button>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button id="btn-add-musician" class="btn-primary" disabled>Ajouter</button>
+            <button id="btn-go-to-list" class="btn-secondary">Liste des musiciens</button>
+        </div>
+    </div>
+
+    <!-- Écran principal - Liste des musiciens -->
+    <div id="screen-list" class="screen">
+        <header>
+            <button class="btn-settings" id="btn-settings-list">⚙️</button>
+            <h2>Musiciens</h2>
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="instrument">Par instrument</button>
+                <button class="view-btn" data-view="team">Par équipe</button>
+            </div>
+        </header>
+
+        <div id="musicians-container" class="musicians-container"></div>
+
+        <button id="btn-add-more" class="btn-floating">➕</button>
+    </div>
+
+    <!-- Modal pour nouvel instrument -->
+    <div id="modal-instrument" class="modal">
+        <div class="modal-content">
+            <h3>Nouvel instrument</h3>
+            <input type="text" id="new-instrument-name" placeholder="Nom de l'instrument">
+            <input type="text" id="new-instrument-emoji" placeholder="Emoji (ex: 🎺)" maxlength="2">
+            <div class="modal-buttons">
+                <button id="btn-cancel-instrument" class="btn-secondary">Annuler</button>
+                <button id="btn-confirm-instrument" class="btn-primary">Ajouter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour sélection de couleur -->
+    <div id="modal-color" class="modal">
+        <div class="modal-content">
+            <h3>Options</h3>
+            <div id="color-options" class="color-options"></div>
+            <div class="modal-actions">
+                <button id="btn-mark-played" class="btn-secondary">✓ A joué</button>
+                <button id="btn-delete-musician" class="btn-danger">🗑️ Supprimer</button>
+            </div>
+            <button id="btn-cancel-color" class="btn-secondary btn-cancel">Annuler</button>
+        </div>
+    </div>
+
+    <!-- Modal pour suppression -->
+    <div id="modal-delete" class="modal">
+        <div class="modal-content">
+            <h3>Supprimer</h3>
+            <p id="delete-message"></p>
+            <div class="modal-buttons">
+                <button id="btn-delete-person" class="btn-danger">Ce musicien</button>
+                <button id="btn-delete-team" class="btn-danger">Toute l'équipe</button>
+                <button id="btn-cancel-delete" class="btn-secondary">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour confirmation -->
+    <div id="modal-confirm" class="modal">
+        <div class="modal-content">
+            <h3 id="confirm-title">Confirmation</h3>
+            <p id="confirm-message"></p>
+            <div class="modal-buttons">
+                <button id="btn-confirm-yes" class="btn-primary">Oui</button>
+                <button id="btn-confirm-no" class="btn-secondary">Non</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour sauvegarder -->
+    <div id="modal-save" class="modal">
+        <div class="modal-content">
+            <h3>Sauvegarder la liste</h3>
+            <input type="text" id="save-list-name" placeholder="Nom de la liste">
+            <div class="modal-buttons">
+                <button id="btn-cancel-save" class="btn-secondary">Annuler</button>
+                <button id="btn-confirm-save" class="btn-primary">Sauvegarder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour nom d'équipe -->
+    <div id="modal-team-name" class="modal">
+        <div class="modal-content">
+            <h3>Nom de l'équipe</h3>
+            <input type="text" id="team-name-input" placeholder="Ex: Morceau rock">
+            <div class="modal-buttons">
+                <button id="btn-cancel-team-name" class="btn-secondary">Annuler</button>
+                <button id="btn-confirm-team-name" class="btn-primary">Valider</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu paramètres -->
+    <div id="menu-settings" class="menu-settings">
+        <div class="menu-content">
+            <button id="btn-save-list" class="menu-item">💾 Sauvegarder la liste</button>
+            <button id="btn-go-home" class="menu-item">🏠 Retourner à l'accueil</button>
+            <button id="btn-restart" class="menu-item danger">🔄 Recommencer à zéro</button>
+            <button id="btn-close-menu" class="menu-item">✖️ Fermer</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
